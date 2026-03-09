@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calorie Calculator</title>
+    <style>
+        /* CSS: Making it look professional */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74abe2 0%, #5563b1 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 350px;
+        }
+        h2 { text-align: center; color: #333; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #666; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box; /* Fixes width issues */
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #5563b1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #444e8f; }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f4f7ff;
+            border-radius: 5px;
+            text-align: center;
+            display: none; /* Hidden until calculated */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calorie Tracker</h2>
+    
+    <div class="input-group">
+        <label>Weight (kg)</label>
+        <input type="number" id="weight" placeholder="e.g. 70">
+    </div>
+
+    <div class="input-group">
+        <label>Height (cm)</label>
+        <input type="number" id="height" placeholder="e.g. 175">
+    </div>
+
+    <div class="input-group">
+        <label>Age</label>
+        <input type="number" id="age" placeholder="e.g. 25">
+    </div>
+
+    <div class="input-group">
+        <label>Gender</label>
+        <select id="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+    </div>
+
+    <button onclick="calculateCalories()">Calculate Daily Calories</button>
+
+    <div id="result">
+        <strong style="color: #5563b1;">Your Maintenance Calories:</strong>
+        <div id="calorieValue" style="font-size: 24px; font-weight: bold; margin-top: 5px;"></div>
+    </div>
+</div>
+
+<script>
+    function calculateCalories() {
+        // Get values from the input fields
+        const weight = parseFloat(document.getElementById('weight').value);
+        const height = parseFloat(document.getElementById('height').value);
+        const age = parseFloat(document.getElementById('age').value);
+        const gender = document.getElementById('gender').value;
+        const resultDiv = document.getElementById('result');
+        const calorieValue = document.getElementById('calorieValue');
+
+        // --- VALIDATION LOGIC ---
+        
+        // 1. Check for empty fields
+        if(!weight || !height || !age) {
+            alert("Oops! Please fill in all fields first.");
+            return;
+        }
+
+        // 2. Validate Weight (Max 180kg)
+        if (weight <= 0 || weight > 180) {
+            alert("Please enter a realistic weight between 1 and 180 kg.");
+            return;
+        }
+
+        // 3. Validate Height (Max 230cm)
+        if (height <= 0 || height > 230) {
+            alert("Please enter a realistic height between 1 and 230 cm.");
+            return;
+        }
+
+        // 4. Validate Age (Max 120 years)
+        if (age <= 0 || age > 120) {
+            alert("Please enter a realistic age between 1 and 120.");
+            return;
+        }
+
+        // --- MATH LOGIC (Only runs if validations pass) ---
+        
+        let bmr;
+        if (gender === 'male') {
+            // BMR for Men = 10W + 6.25H - 5A + 5
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+        } else {
+            // BMR for Women = 10W + 6.25H - 5A - 161
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+        }
+
+        // Show the result nicely
+        resultDiv.style.display = 'block';
+        calorieValue.innerText = Math.round(bmr) + " kcal/day";
+        
+        // Change color to green to show success
+        calorieValue.style.color = "#2ecc71"; 
+    }
+</script>
+
+</body>
+</html>
